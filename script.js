@@ -19,3 +19,23 @@ document.addEventListener("keydown", (event) => {
     button.focus();
   }
 });
+
+if ("IntersectionObserver" in window) {
+  const revealImages = document.querySelectorAll("main img");
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+  revealImages.forEach((image) => {
+    const siblingImages = Array.from(image.parentElement.children).filter((child) => child.tagName === "IMG");
+    const imageIndex = siblingImages.indexOf(image);
+    image.style.setProperty("--motion-delay", `${Math.min(imageIndex, 3) * 60}ms`);
+    image.classList.add("motion-reveal");
+    revealObserver.observe(image);
+  });
+}
