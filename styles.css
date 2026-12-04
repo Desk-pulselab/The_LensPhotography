@@ -38,19 +38,26 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   position: fixed;
   z-index: 60;
   display: grid;
-  width: 20px;
-  height: 20px;
+  width: 32px;
+  height: 32px;
   place-items: center;
-  color: var(--flower-color);
-  font: 20px/1 Georgia, serif;
+  font: 29px/1 "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
   pointer-events: none;
   user-select: none;
-  animation: flower-cursor-drift 850ms var(--ease-out) forwards;
+  animation: flower-cursor-drift 950ms var(--ease-out) forwards;
 }
 @keyframes flower-cursor-drift {
   from { opacity: 0; transform: translate(-50%, -50%) translateY(3px) rotate(-12deg) scale(.8); }
-  15% { opacity: .9; }
-  to { opacity: 0; transform: translate(-50%, -50%) translateY(-26px) rotate(34deg) scale(1.05); }
+  15% { opacity: 1; }
+  to { opacity: 0; transform: translate(-50%, -50%) translateY(-30px) rotate(34deg) scale(1.05); }
+}
+.flower-cursor-particle--reduced {
+  animation-name: flower-cursor-fade;
+  animation-duration: 500ms;
+}
+@keyframes flower-cursor-fade {
+  from { opacity: .9; }
+  to { opacity: 0; }
 }
 
 .hero { position: relative; height: 420px; overflow: hidden; }
