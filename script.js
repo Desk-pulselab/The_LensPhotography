@@ -24,7 +24,7 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (finePointer.matches) {
-  const flowers = ["\uD83C\uDF38", "\uD83C\uDF3C", "\uD83C\uDF3A", "\uD83C\uDF37"];
+  const flowers = ["\u273F", "\u2740", "\u273E", "\u273D"];
   const activeFlowers = [];
   let lastX = 0;
   let lastY = 0;
