@@ -20,6 +20,47 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+if (document.body.classList.contains("flower-cursor")) {
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (finePointer.matches && !reducedMotion.matches) {
+    const flowers = ["✿", "❀", "✾", "✽"];
+    const flowerColors = ["#d7ab91", "#c89f9c", "#bbaa94", "#d9c2a8"];
+    const activeFlowers = [];
+    let lastX = 0;
+    let lastY = 0;
+    let hasLastPosition = false;
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      if (hasLastPosition && Math.hypot(event.clientX - lastX, event.clientY - lastY) < 34) return;
+
+      lastX = event.clientX;
+      lastY = event.clientY;
+      hasLastPosition = true;
+
+      const flower = document.createElement("span");
+      flower.className = "flower-cursor-particle";
+      flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = `${event.clientX}px`;
+      flower.style.top = `${event.clientY}px`;
+      flower.style.setProperty("--flower-color", flowerColors[Math.floor(Math.random() * flowerColors.length)]);
+      flower.setAttribute("aria-hidden", "true");
+
+      if (activeFlowers.length === 12) activeFlowers.shift().remove();
+      activeFlowers.push(flower);
+      document.body.append(flower);
+
+      flower.addEventListener("animationend", () => {
+        flower.remove();
+        const index = activeFlowers.indexOf(flower);
+        if (index !== -1) activeFlowers.splice(index, 1);
+      }, { once: true });
+    }, { passive: true });
+  }
+}
+
 if ("IntersectionObserver" in window) {
   const revealImages = document.querySelectorAll("main img");
   const revealObserver = new IntersectionObserver((entries, observer) => {
