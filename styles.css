@@ -38,20 +38,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   position: fixed;
   z-index: 60;
   display: grid;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   place-items: center;
-  color: #fff;
-  font: 29px/1 Georgia, serif;
-  text-shadow: 0 1px 3px rgba(54, 59, 58, .65);
+  filter: drop-shadow(0 1px 2px rgba(54, 59, 58, .42));
   pointer-events: none;
   user-select: none;
-  animation: flower-cursor-drift 950ms var(--ease-out) forwards;
+  animation: flower-cursor-drift 1050ms var(--ease-out) forwards;
 }
 @keyframes flower-cursor-drift {
-  from { opacity: 0; transform: translate(-50%, -50%) translateY(3px) rotate(-12deg) scale(.8); }
-  15% { opacity: 1; }
-  to { opacity: 0; transform: translate(-50%, -50%) translateY(-30px) rotate(34deg) scale(1.05); }
+  from { opacity: 0; transform: translate(-50%, -50%) translateY(2px) rotate(-5deg) scale(.82); }
+  15% { opacity: .8; }
+  to { opacity: 0; transform: translate(-50%, -50%) translateY(-17px) rotate(12deg) scale(.94); }
 }
 .flower-cursor-particle--reduced {
   animation-name: flower-cursor-fade;

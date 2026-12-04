@@ -24,15 +24,42 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (finePointer.matches) {
-  const flowers = ["\u273F", "\u2740", "\u273E", "\u273D"];
   const activeFlowers = [];
   let lastX = 0;
   let lastY = 0;
   let hasLastPosition = false;
 
+  function createFlowerDrawing() {
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const flower = document.createElementNS(svgNamespace, "svg");
+    const petalCount = 5 + Math.floor(Math.random() * 2);
+
+    flower.setAttribute("viewBox", "0 0 32 32");
+    flower.setAttribute("aria-hidden", "true");
+
+    for (let index = 0; index < petalCount; index += 1) {
+      const petal = document.createElementNS(svgNamespace, "path");
+      petal.setAttribute("d", "M16 15 C13.5 12.5 12.5 8.5 16 3.5 C19.5 8.5 18.5 12.5 16 15 Z");
+      petal.setAttribute("transform", `rotate(${index * 360 / petalCount} 16 16)`);
+      petal.setAttribute("fill", "rgba(255, 255, 255, .16)");
+      petal.setAttribute("stroke", "rgba(255, 255, 255, .92)");
+      petal.setAttribute("stroke-width", ".75");
+      flower.append(petal);
+    }
+
+    const center = document.createElementNS(svgNamespace, "circle");
+    center.setAttribute("cx", "16");
+    center.setAttribute("cy", "16");
+    center.setAttribute("r", "1.25");
+    center.setAttribute("fill", "#fff");
+    flower.append(center);
+
+    return flower;
+  }
+
   document.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
-    const spacing = reducedMotion.matches ? 54 : 26;
+    const spacing = reducedMotion.matches ? 60 : 34;
     if (hasLastPosition && Math.hypot(event.clientX - lastX, event.clientY - lastY) < spacing) return;
 
     lastX = event.clientX;
@@ -41,12 +68,12 @@ if (finePointer.matches) {
 
     const flower = document.createElement("span");
     flower.className = `flower-cursor-particle${reducedMotion.matches ? " flower-cursor-particle--reduced" : ""}`;
-    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+    flower.append(createFlowerDrawing());
     flower.style.left = `${event.clientX}px`;
     flower.style.top = `${event.clientY}px`;
     flower.setAttribute("aria-hidden", "true");
 
-    if (activeFlowers.length === 16) activeFlowers.shift().remove();
+    if (activeFlowers.length === 10) activeFlowers.shift().remove();
     activeFlowers.push(flower);
     document.body.append(flower);
 
